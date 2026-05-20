@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SURFEAR — Ear Dry Solution for water lovers</title>
+  <!-- Google Fonts + simple icons (Font Awesome) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1a2c3e;
+      scroll-behavior: smooth;
+    }
+
+    /* vibrant & aquatic color palette */
+    :root {
+      --deep-ocean: #0a2f44;
+      --aqua-bright: #00b4d8;
+      --wave-light: #caf0f8;
+      --sand-light: #fdf8ed;
+      --coral-accent: #ff6b6b;
+      --seafoam: #48cae4;
+      --drop-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      background: var(--deep-ocean);
+      color: white;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60% 40% 50% 50% / 45% 40% 60% 55%;
+      font-size: 26px;
+      transform: rotate(5deg);
+      box-shadow: 0 8px 14px rgba(0,180,216,0.2);
+    }
+
+    .logo span {
+      color: var(--deep-ocean);
+    }
+    .logo .surfear-name {
+      background: linear-gradient(135deg, #0a2f44, #0077b6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f4e6e;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--aqua-bright);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid var(--aqua-bright);
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+    .btn-ghost:hover {
+      background: var(--aqua-bright);
+      color: white;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 0 60px;
+      gap: 40px;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-badge {
+      background: #d9f0f7;
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #006994;
+      margin-bottom: 24px;
+    }
+    .hero-text h1 {
+      font-size: 3.4rem;
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--deep-ocean);
+      margin-bottom: 20px;
+    }
+    .hero-text h1 i {
+      color: var(--aqua-bright);
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #2c526e;
+      margin-bottom: 28px;
+      max-width: 90%;
+      line-height: 1.4;
+    }
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--deep-ocean);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 16px rgba(0,80,100,0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary i {
+      font-size: 1.2rem;
+    }
+    .btn-primary:hover {
+      background: #0c4e6e;
+      transform: scale(1.02);
+      box-shadow: 0 12px 22px rgba(0,180,216,0.3);
+    }
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--deep-ocean);
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .hero-image {
+      flex: 1;
+      background: radial-gradient(ellipse at 30% 40%, #e0f7fa, #ffffff);
+      border-radius: 64px;
+      padding: 20px;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 280px;
+      filter: drop-shadow(0 20px 25px -8px rgba(0,0,0,0.2));
+    }
+    .bottle-icon {
+      font-size: 180px;
+      color: var(--deep-ocean);
+    }
+
+    /* features section */
+    .features {
+      background: var(--sand-light);
+      border-radius: 60px;
+      padding: 64px 32px;
+      margin: 40px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #0a2f44;
+    }
+    .section-sub {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+      color: #3b6f8e;
+      font-size: 1.1rem;
+    }
+    .grid-3 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 48px;
+      text-align: center;
+      flex: 1;
+      min-width: 220px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+      transition: 0.2s;
+      border: 1px solid #e2f0f5;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--aqua-bright);
+    }
+    .card i {
+      font-size: 44px;
+      background: linear-gradient(145deg, #0077b6, #00b4d8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: #4a6272;
+      line-height: 1.4;
+    }
+
+    /* easy apply spotlight */
+    .apply-spotlight {
+      display: flex;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border-radius: 56px;
+      margin: 60px 0;
+      box-shadow: var(--drop-shadow);
+      overflow: hidden;
+      border: 1px solid #caeef6;
+    }
+    .apply-content {
+      flex: 1.2;
+      padding: 48px 40px;
+    }
+    .apply-content .badge {
+      background: #ffe2d6;
+      color: #d45a2b;
+      border-radius: 40px;
+      display: inline-block;
+      padding: 6px 18px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+    }
+    .apply-content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .apply-steps {
+      margin: 30px 0;
+    }
+    .step {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .step-number {
+      background: var(--wave-light);
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #006994;
+    }
+    .step-text strong {
+      font-size: 1.2rem;
+      display: block;
+    }
+    .apply-visual {
+      flex: 0.9;
+      background: linear-gradient(125deg, #b8e1fc, #caf0f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drop-animation {
+      font-size: 90px;
+      animation: float 2.5s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* for water enthusiasts section */
+    .enthusiast {
+      background: linear-gradient(120deg, #0a2f44 0%, #105e7e 100%);
+      border-radius: 48px;
+      padding: 64px 48px;
+      margin: 48px 0;
+      color: white;
+      text-align: center;
+    }
+    .enthusiast h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+    .enthusiast p {
+      max-width: 700px;
+      margin: 20px auto;
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    .enthusiast-icons {
+      display: flex;
+      justify-content: center;
+      gap: 42px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      font-size: 2.2rem;
+    }
+
+    /* cta + newsletter / purchase */
+    .final-cta {
+      background: var(--sand-light);
+      border-radius: 48px;
+      text-align: center;
+      padding: 56px 24px;
+      margin: 40px 0 60px;
+    }
+    .final-cta h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .price-badge {
+      display: inline-block;
+      background: white;
+      padding: 8px 28px;
+      border-radius: 80px;
+      font-weight: 800;
+      font-size: 1.6rem;
+      margin: 20px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .shop-btn {
+      background: var(--coral-accent);
+      color: white;
+      border: none;
+      padding: 16px 44px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .shop-btn:hover {
+      background: #ff4f4f;
+      transform: scale(1.02);
+    }
+
+    footer {
+      border-top: 1px solid #dcf2f8;
+      padding: 32px 0;
+      text-align: center;
+      color: #5e7e94;
+      font-size: 0.9rem;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 18px;
+      }
+      .hero-text p {
+        max-width: 100%;
+      }
+      .apply-spotlight {
+        flex-direction: column;
+      }
+    }
+
+    /* mock bottle svg ascii-free but with font awesome */
+    .water-wave {
+      font-size: 1rem;
+    }
+    button {
+      font-family: inherit;
+    }
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-droplet"></i></div>
+      <span class="earx-name">Surfear</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Solution</a>
+      <a href="#">How it works</a>
+      <a href="#">Water Tribe</a>
+      <a href="#" class="btn-ghost">Shop now</a>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fas fa-water"></i> Trusted by 20k+ water lovers</div>
+      <h1>Ear relief, <i>wherever waves take you</i></h1>
+      <p>Surfear is the ultimate on-the-go ear solution for swimmers, surfers, paddlers & all water enthusiasts. Gentle, fast-drying and easy to apply — because clogged ears shouldn't steal your stoke.</p>
+      <div class="cta-group">
+        <button class="btn-primary" id="shopNowBtn"><i class="fas fa-shopping-bag"></i> Get Surfear kit — $12</button>
+        <button class="btn-outline" id="learnMoreBtn"><i class="fas fa-play-circle"></i> See application magic</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="bottle-icon"><i class="fas fa-eye-dropper"></i><i class="fas fa-ear-deaf" style="font-size: 100px; margin-left: -10px;"></i></div>
+      <!-- just playful representation: ear + drop -->
+      <div style="font-size: 1rem; margin-top: 8px; font-weight: 600;">⚡ easy-squeeze bottle</div>
+    </div>
+  </div>
+
+  <!-- features grid : for water lovers + convenience -->
+  <div class="features">
+    <div class="section-title">Designed for your aquatic lifestyle</div>
+    <div class="section-sub">Small enough for your swim bag, smart enough for instant relief</div>
+    <div class="grid-3">
+      <div class="card">
+        <i class="fas fa-ship"></i>
+        <h3>Ultra-portable</h3>
+        <p>Keychain clip or fits in any dry bag — Earx is always within reach when you need it after a dive or a long surf session.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-hand-peace"></i>
+        <h3>One-hand apply</h3>
+        <p>Patented nozzle & angled tip: just tilt, squeeze, and let the solution flow. No mess, no mirror needed.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-clock"></i>
+        <h3>15-second action</h3>
+        <p>Fast-drying formula that helps evaporate trapped water, reduces discomfort, and leaves ears feeling fresh.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- easy application spotlight ( core convenient message ) -->
+  <div class="apply-spotlight">
+    <div class="apply-content">
+      <div class="badge"><i class="fas fa-bolt"></i> Easiest apply you'll ever try</div>
+      <h2>Ergonomic. Effortless. Everywhere.</h2>
+      <p>No droppers, no caps to lose. Twist the safety lock, angle the soft-touch tip, and get the precise amount. Even with wet hands after swimming.</p>
+      <div class="apply-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-text"><strong>Twist & unlock</strong> — safety lock prevents leaks in your bag.</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-text"><strong>Angle & squeeze</strong> — ergonomic grip, works with one hand.</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-text"><strong>Done in seconds</strong> — no cotton swabs, no rubbing.</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="demoButton" style="background:#0077b6;"><i class="fas fa-video"></i> Watch demo (15s)</button>
+    </div>
+    <div class="apply-visual">
+      <div class="drop-animation"><i class="fas fa-hand-holding-heart" style="font-size: 70px; color:#0a2f44;"></i></div>
+      <div><i class="fas fa-arrow-down" style="font-size: 28px; color: #0c4e6e;"></i></div>
+      <div><i class="fas fa-ear-deaf" style="font-size: 70px; color:#004e6e;"></i> <i class="fas fa-droplet" style="font-size: 55px; color:#00b4d8;"></i></div>
+    </div>
+  </div>
+
+  <!-- Water enthusiasts quote and icons -->
+  <div class="enthusiast">
+    <h2><i class="fas fa-fish"></i> Made for the water-obsessed</h2>
+    <p>Surfers, swimmers, kayakers, and beach lovers — Surfear is your post-swim ritual. Easy to stash in your board shorts or hydration vest. Keep your ears clear and dive into the next set.</p>
+    <div class="enthusiast-icons">
+      <i class="fas fa-swimmer"></i>
+      <i class="fas fa-surfing"></i>
+      <i class="fas fa-sailing-boat"></i>
+      <i class="fas fa-water-ladder"></i>
+      <i class="fas fa-kayaking"></i>
+    </div>
+  </div>
+
+  <!-- final call: convenient way to keep ear solution nearby -->
+  <div class="final-cta">
+    <h3>Always have Surfear nearby.</h3>
+    <p>Subscribe & save — get a travel case + extra bottle delivered every season. No more forgotten ear care.</p>
+    <div class="price-badge">🌊 starter kit: $10 <span style="font-size: 0.9rem;">+ free keychain</span></div>
+    <button class="shop-btn" id="finalShopBtn"><i class="fas fa-store"></i> Grab your Earx now</button>
+    <p style="margin-top: 32px; font-size: 0.85rem;"><i class="fas fa-truck-fast"></i> Free shipping on orders over $30 | 60-day wave-proof guarantee</p>
+  </div>
+
+  <footer>
+    <p><i class="fas fa-droplet"></i> Surfear — ear wellness for the water tribe.  <br> © 2025 Earx, Inc. | Not for use in eyes (but made with ear peace).</p>
+  </footer>
+</div>
+
+<!-- simple interactive toasts / demo alert for fun but professional feel -->
+<script>
+  // Interaction triggers with playful yet functional messaging
+  const shopBtn = document.getElementById('shopNowBtn');
+  const finalShop = document.getElementById('finalShopBtn');
+  const learnBtn = document.getElementById('learnMoreBtn');
+  const demoBtn = document.getElementById('demoButton');
+
+  function createFloatyMessage(msg, type = 'success') {
+    // simple non-intrusive toast
+    const toast = document.createElement('div');
+    toast.innerText = msg;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '24px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.backgroundColor = type === 'success' ? '#0a2f44' : '#ff6b6b';
+    toast.style.color = 'white';
+    toast.style.padding = '12px 28px';
+    toast.style.borderRadius = '60px';
+    toast.style.fontWeight = '600';
+    toast.style.fontSize = '0.95rem';
+    toast.style.zIndex = '999';
+    toast.style.boxShadow = '0 12px 24px rgba(0,0,0,0.2)';
+    toast.style.backdropFilter = 'blur(4px)';
+    toast.style.fontFamily = 'Inter, sans-serif';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = '0.3s';
+      setTimeout(() => toast.remove(), 400);
+    }, 2800);
+  }
+
+  shopBtn.addEventListener('click', () => {
+    createFloatyMessage('🌊 Surfear added to cart — your ears will thank you after every swim!', 'success');
+  });
+  finalShop.addEventListener('click', () => {
+    createFloatyMessage('✨ Easy choice! Free keychain included → fast checkout ready.', 'success');
+  });
+  learnBtn.addEventListener('click', () => {
+    createFloatyMessage('🎥 Twist, squeeze, done — Earx makes ear care as easy as putting on goggles.', 'success');
+    // smooth scroll to spotlight
+    document.querySelector('.apply-spotlight').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  demoBtn.addEventListener('click', () => {
+    createFloatyMessage('💧 Quick demo: Unlock → tilt head slightly → apply 2-3 drops. Let excess drain. So simple!', 'success');
+    // bonus highlight animation on step card
+    const steps = document.querySelectorAll('.step');
+    steps.forEach((step, idx) => {
+      step.style.transition = '0.2s';
+      step.style.backgroundColor = '#f0fcfd';
+      setTimeout(() => {
+        step.style.backgroundColor = '';
+      }, 800);
+    });
+  });
+
+  // additional fun "water enthusiast" hover effect on icons
+  const iconsEnth = document.querySelectorAll('.enthusiast-icons i');
+  iconsEnth.forEach(icon => {
+    icon.addEventListener('mouseenter', (e) => {
+      e.target.style.transform = 'scale(1.2)';
+      e.target.style.transition = '0.2s';
+    });
+    icon.addEventListener('mouseleave', (e) => {
+      e.target.style.transform = 'scale(1)';
+    });
+  });
+
+  // quick tip: header button shop now also triggers
+  const ghostBtn = document.querySelector('.btn-ghost');
+  if(ghostBtn) {
+    ghostBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      createFloatyMessage('🏄‍♂️ Jump into ear freedom — shop the Earx collection!', 'success');
+    });
+  }
+
+  // optional small interaction: show convenience tagline
+  console.log("Surfear — water lovers' best friend. always nearby, always easy.");
+</script>
+</body>
+</html>
